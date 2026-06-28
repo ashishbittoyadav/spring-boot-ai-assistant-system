@@ -1,4 +1,4 @@
-version: '3.9'
+#version: '3.9'
 
 networks:
   ai-network:
@@ -17,15 +17,15 @@ services:
     networks:
       - ai-network
 
-  ollama:
-    image: ollama/ollama
-    container_name: ai-ollama
-    ports:
-      - "11434:11434"
-    volumes:
-      - /Users/ashishyadav/.ollama/models:/root/.ollama/models
-    networks:
-      - ai-network
+#  ollama:
+#    image: ollama/ollama
+#    container_name: ai-ollama
+#    ports:
+#      - "11434:11434"
+#    volumes:
+#      - /Users/ashishyadav/.ollama/models:/root/.ollama/models
+#    networks:
+#      - ai-network
 
   alertmanager:
     image: prom/alertmanager
@@ -67,9 +67,10 @@ services:
       - "8080:8080"
     depends_on:
       - postgres
-      - ollama
+#      - ollama
     networks:
       - ai-network
 
 volumes:
-  ollama-data:
+  {}
+#  ollama-data:
